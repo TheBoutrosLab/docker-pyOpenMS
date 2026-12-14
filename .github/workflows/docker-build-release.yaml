@@ -32,7 +32,7 @@ jobs:
     steps:
       - uses: TheBoutrosLab/tool-Docker-action@v2
         with:
-          # Bioconda does not provide pyOpenMS 3.6.0 for linux/arm64.
+          # The Dockerfile pins the Linux x86-64 nightly wheel.
           platforms: linux/amd64
       # Uncomment if you expect to use non-SemVer release tags
       #     non-semver-tags: true

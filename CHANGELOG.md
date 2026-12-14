@@ -8,6 +8,16 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [3.7.0]
+
+### Changed
+
+- Update the bundled pyOpenMS from 3.6.0 to the official Linux amd64
+  `3.7.0.dev20261213` nightly wheel. Pin the wheel by SHA-256 and enable
+  streaming Bruker timsTOF acquisitions and selected MS1 frame reads.
+- Check `BrukerTimsFile.transform()` and the required frame and MS2 controls
+  in the final runtime image.
+
 ## [3.6.0] - 2026-11-20
 
 ### Changed

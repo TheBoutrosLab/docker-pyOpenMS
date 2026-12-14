@@ -3,18 +3,18 @@
 Docker image for [pyOpenMS](https://pyopenms.readthedocs.io/), the Python
 bindings for the OpenMS mass-spectrometry analysis library.
 
-This image is maintained by the Boutros Lab and installs the official pyOpenMS
-wheel with Matplotlib and Seaborn in a dedicated Miniforge/Conda environment
-on an Ubuntu runtime image. The build verifies that `BrukerTimsFile` is
-available and can be instantiated in the final runtime image. Loading a real
-Bruker `.d` acquisition must be validated by the consuming QC pipeline's
-integration tests, where the test data is maintained.
+This `linux/amd64` image installs a checksum-pinned wheel from the official
+OpenMS nightly index, with Matplotlib and Seaborn in a dedicated Miniforge/Conda
+environment on Ubuntu. The build checks that `BrukerTimsFile.transform()` is
+callable and that its configuration exposes `load_ms2`, `frame_id_min`, and
+`frame_id_max`. The consuming QC pipeline provides the Bruker `.d` integration
+fixture.
 
 ## Version
 
 | Component | Version |
 |-----------|---------|
-| pyOpenMS | 3.6.0 |
+| pyOpenMS | 3.7.0.dev20261213 |
 | Miniforge | 26.1.1-2 |
 | Ubuntu | 24.04 |
 
@@ -32,7 +32,7 @@ Please see the list of [Contributors](https://github.com/TheBoutrosLab/docker-py
 
 1. Röst HL, Schmitt U, Aebersold R, Malmström L. pyOpenMS: a Python-based interface to the OpenMS mass-spectrometry algorithm library. *Proteomics*. 2014;14(1):74-77. doi: [10.1002/pmic.201300246](https://doi.org/10.1002/pmic.201300246)
 2. pyOpenMS documentation: <https://pyopenms.readthedocs.io/>
-3. pyOpenMS package index: <https://pypi.org/project/pyopenms/>
+3. OpenMS nightly wheel index: <https://pypi.openms.de/simple/pyopenms/>
 
 ## License
 

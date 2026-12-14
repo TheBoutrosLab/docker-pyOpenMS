@@ -1,5 +1,3 @@
-# syntax=docker/dockerfile:1
-
 ARG MINIFORGE_VERSION=26.1.1-2
 ARG UBUNTU_VERSION=24.04
 ARG CONDA_ENV_PATH=/opt/conda/envs/pyopenms
@@ -36,18 +34,12 @@ ENV CONDA_ENV_PATH="${CONDA_ENV_PATH}" \
 RUN groupadd -g 500001 bldocker && \
     useradd -r -u 500001 -g bldocker bldocker
 
+COPY check_bruker_bindings.py /usr/local/share/pyopenms/check_bruker_bindings.py
+
 # Change the default user to bldocker from root
 USER bldocker
 
-RUN python3 - <<'PY'
-from pyopenms import BrukerTimsFile
-
-reader = BrukerTimsFile()
-assert callable(getattr(reader, "transform", None)), "BrukerTimsFile.transform is missing"
-config = BrukerTimsFile.Config()
-for field in ("load_ms2", "frame_id_min", "frame_id_max"):
-    assert hasattr(config, field), f"BrukerTimsFile.Config.{field} is missing"
-PY
+RUN python3 /usr/local/share/pyopenms/check_bruker_bindings.py
 
 LABEL   maintainer="Chenghao Zhu <czhu@sbpdiscovery.org>" \
         org.opencontainers.image.source=https://github.com/TheBoutrosLab/docker-pyOpenMS
